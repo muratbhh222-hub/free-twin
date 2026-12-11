@@ -9,9 +9,7 @@
       "ai chat",
       "ai copywriter",
       "ai writer",
-      "chat assistant",
-      "gpt",
-      "llm"
+      "chat assistant"
     ],
     "weak": [
       "rewrite",
@@ -21,7 +19,9 @@
       "email writer",
       "grammar",
       "brainstorm",
-      "ask anything"
+      "ask anything",
+      "gpt",
+      "llm"
     ]
   },
   "models": [
