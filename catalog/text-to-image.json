@@ -1,0 +1,142 @@
+{
+  "id": "text-to-image",
+  "name": "Text to image",
+  "description": "Generates a new image from a written prompt.",
+  "signals": {
+    "strong": [
+      "text to image",
+      "text-to-image",
+      "ai image generator",
+      "ai art generator",
+      "generate images from text",
+      "image generator",
+      "prompt to image",
+      "ai image generation"
+    ],
+    "weak": [
+      "ai art",
+      "create images",
+      "illustrations",
+      "artwork",
+      "prompt",
+      "visuals",
+      "stock photos",
+      "image creation"
+    ]
+  },
+  "models": [
+    {
+      "id": "flux-1-schnell",
+      "name": "FLUX.1 [schnell]",
+      "org": "Black Forest Labs",
+      "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+      "repoUrl": "https://github.com/black-forest-labs/flux",
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "commercialUse": "yes",
+        "note": "Weights are Apache-2.0 per the model card. Unlike FLUX.1 [dev], commercial use is not restricted."
+      },
+      "hardware": {
+        "appleSilicon": "Diffusers example says to switch the device to \"mps\" on Apple. Native MLX route via mflux (MIT), which supports FLUX.1 with 8-bit/4-bit quantization; mflux states no RAM figures.",
+        "nvidia": "VRAM not stated on the model card. 12B parameters in BF16 (weights alone roughly 24 GB); the card suggests CPU offload to save VRAM.",
+        "minVramGb": null,
+        "cpuOnly": false
+      },
+      "quality": "Timestep-distilled 12B model that produces usable images in 1-4 steps; fast, but less detailed and less prompt-faithful than FLUX.1 [dev] or paid tools like Midjourney.",
+      "setup": {
+        "via": "pip",
+        "commands": [
+          "pip install -U diffusers transformers accelerate",
+          "uv tool install --upgrade mflux"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "flux-1-dev",
+      "name": "FLUX.1 [dev]",
+      "org": "Black Forest Labs",
+      "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+      "repoUrl": "https://github.com/black-forest-labs/flux",
+      "license": {
+        "name": "FLUX.1 [dev] Non-Commercial License",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md",
+        "commercialUse": "no",
+        "note": "Weights are non-commercial and gated (accept license + Acceptable Use Policy on Hugging Face). The card says generated outputs may be used commercially, but running the model in a commercial product needs a separate license from BFL. Inference code repo license differs from the weights license; the weights license governs."
+      },
+      "hardware": {
+        "appleSilicon": "Runs via mflux (MLX, MIT) with quantization, or Diffusers on \"mps\"; no RAM figures stated by either source.",
+        "nvidia": "VRAM not stated on the model card. 12B parameters in BF16; the card suggests CPU offload if VRAM is short.",
+        "minVramGb": null,
+        "cpuOnly": false
+      },
+      "quality": "Guidance-distilled 12B model with noticeably better detail and prompt following than [schnell]; close to mid-tier paid generators, but slower (more steps).",
+      "setup": {
+        "via": "pip",
+        "commands": [
+          "pip install -U diffusers transformers accelerate",
+          "uv tool install --upgrade mflux"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "stable-diffusion-3-5-large",
+      "name": "Stable Diffusion 3.5 Large",
+      "org": "Stability AI",
+      "sourceUrl": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large",
+      "repoUrl": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large",
+      "license": {
+        "name": "Stability AI Community License",
+        "url": "https://stability.ai/community-license-agreement",
+        "commercialUse": "conditional",
+        "note": "Free for commercial use only for individuals and organizations with less than $1M total annual revenue; above that an Enterprise License from Stability AI is required."
+      },
+      "hardware": {
+        "appleSilicon": "Not stated on the model card. Generic route is Diffusers on PyTorch MPS; an 8B model plus T5-XXL text encoder needs a lot of unified memory. The NF4 quantization example uses bitsandbytes, which targets CUDA.",
+        "nvidia": "VRAM not stated. 8B parameters in BF16; the card shows 4-bit NF4 quantization of the transformer plus CPU offload to fit smaller GPUs.",
+        "minVramGb": null,
+        "cpuOnly": false
+      },
+      "quality": "8B MMDiT model with good typography and prompt adherence for its size; generally behind FLUX.1 [dev] and Qwen-Image on anatomy and fine detail.",
+      "setup": {
+        "via": "pip",
+        "commands": [
+          "pip install -U diffusers transformers accelerate",
+          "pip install bitsandbytes"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "qwen-image",
+      "name": "Qwen-Image",
+      "org": "Alibaba Qwen",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image",
+      "repoUrl": "https://github.com/QwenLM/Qwen-Image",
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "commercialUse": "yes",
+        "note": "Model card states Qwen-Image is licensed under Apache 2.0; no revenue cap or usage gate."
+      },
+      "hardware": {
+        "appleSilicon": "Diffusers example says to switch to \"mps\" on Apple. mflux (MLX) supports Qwen Image and calls it a large, slower model; no RAM figures stated.",
+        "nvidia": "VRAM not stated on the model card. 20B parameters in BF16 (weights alone roughly 40 GB), so consumer GPUs need quantized or offloaded variants.",
+        "minVramGb": null,
+        "cpuOnly": false
+      },
+      "quality": "Strongest open model here for rendering text inside images (English and especially Chinese) with solid general quality; heavy and slow on consumer hardware.",
+      "setup": {
+        "via": "pip",
+        "commands": [
+          "pip install git+https://github.com/huggingface/diffusers",
+          "pip install -U transformers accelerate",
+          "uv tool install --upgrade mflux"
+        ]
+      },
+      "verified": "2026-12-10"
+    }
+  ]
+}

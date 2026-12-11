@@ -1,0 +1,144 @@
+{
+  "id": "voice-cloning-tts",
+  "name": "Voice cloning and text to speech",
+  "description": "Turns written text into spoken audio, optionally in a voice cloned from a short reference recording.",
+  "signals": {
+    "strong": [
+      "voice cloning",
+      "clone your voice",
+      "voice clone",
+      "text to speech",
+      "text-to-speech",
+      "tts",
+      "ai voice generator",
+      "ai voiceover",
+      "voice synthesis"
+    ],
+    "weak": [
+      "voiceover",
+      "narration",
+      "ai voice",
+      "realistic voices",
+      "audiobook",
+      "read aloud",
+      "speech synthesis"
+    ]
+  },
+  "models": [
+    {
+      "id": "xtts-v2",
+      "name": "XTTS-v2",
+      "org": "Coqui",
+      "sourceUrl": "https://huggingface.co/coqui/XTTS-v2",
+      "repoUrl": "https://github.com/coqui-ai/TTS",
+      "license": {
+        "name": "Coqui Public Model License (CPML)",
+        "url": "https://huggingface.co/coqui/XTTS-v2/raw/main/LICENSE.txt",
+        "commercialUse": "no",
+        "note": "Weights under CPML: non-commercial only, i.e. no direct or indirect payment from the model or its output. The TTS library code is MPL-2.0, but the weights license governs. The link given on the model card (coqui.ai/cpml) returned 404; the LICENSE.txt in the model repo was read instead."
+      },
+      "hardware": {
+        "appleSilicon": "Not stated on the model card or README. The examples use CUDA (gpu=True / .cuda()); the library requires Python 3.9-3.11.",
+        "nvidia": "Not stated; examples assume a CUDA GPU.",
+        "minVramGb": null,
+        "cpuOnly": false
+      },
+      "quality": "Clones a voice across 17 languages from a 6-second clip at 24 kHz. Good for its age, but expect less natural prosody than current paid services.",
+      "setup": {
+        "via": "pip",
+        "commands": [
+          "pip install TTS",
+          "git clone https://github.com/coqui-ai/TTS",
+          "pip install -e .[all,dev,notebooks]"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "f5-tts",
+      "name": "F5-TTS (v1 Base)",
+      "org": "SWivid (Shanghai Jiao Tong University et al.)",
+      "sourceUrl": "https://github.com/SWivid/F5-TTS",
+      "repoUrl": "https://github.com/SWivid/F5-TTS",
+      "license": {
+        "name": "MIT (code); CC-BY-NC (pretrained models)",
+        "url": "https://github.com/SWivid/F5-TTS",
+        "commercialUse": "no",
+        "note": "The code is MIT, but the README says the pretrained models are CC-BY-NC because of the Emilia training data. The weights license wins: non-commercial only."
+      },
+      "hardware": {
+        "appleSilicon": "README only says to install stable PyTorch on Mac (pip install torch torchaudio). No MPS guidance or benchmarks.",
+        "nvidia": "No VRAM figure stated. CUDA, ROCm (Linux) and Intel XPU wheels are documented. Auto-transcribing the reference clip uses extra GPU memory.",
+        "minVramGb": null,
+        "cpuOnly": false
+      },
+      "quality": "Zero-shot cloning from a reference clip plus its transcript. Strong open-source similarity, but output quality varies with the reference audio.",
+      "setup": {
+        "via": "pip",
+        "commands": [
+          "conda create -n f5-tts python=3.11 && conda activate f5-tts",
+          "pip install f5-tts",
+          "f5-tts_infer-gradio"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "chatterbox",
+      "name": "Chatterbox (Turbo / Multilingual / Nano)",
+      "org": "Resemble AI",
+      "sourceUrl": "https://github.com/resemble-ai/chatterbox",
+      "repoUrl": "https://github.com/resemble-ai/chatterbox",
+      "license": {
+        "name": "MIT",
+        "url": "https://github.com/resemble-ai/chatterbox/blob/master/LICENSE",
+        "commercialUse": "yes",
+        "note": "MIT. The README says Chatterbox has been retired research and unmaintained since August 2026. All output carries Resemble's imperceptible Perth watermark."
+      },
+      "hardware": {
+        "appleSilicon": "Device 'mps' is accepted in the examples and the repo ships an example_for_mac.py; no Mac benchmarks given.",
+        "nvidia": "No VRAM figure stated. Turbo (350M) is described as needing less VRAM than the 500M models.",
+        "minVramGb": null,
+        "cpuOnly": true
+      },
+      "quality": "Clones a voice from a ~10-second clip. Multilingual V3 covers 23 languages, and Turbo adds tags like [laugh]. CPU-only use means the 110M Nano variant (English only, reported 3x realtime on 8 cores).",
+      "setup": {
+        "via": "pip",
+        "commands": [
+          "conda create -yn chatterbox python=3.11 && conda activate chatterbox",
+          "git clone https://github.com/resemble-ai/chatterbox.git && cd chatterbox",
+          "pip install -e ."
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "kokoro-82m",
+      "name": "Kokoro-82M",
+      "org": "hexgrad",
+      "sourceUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
+      "repoUrl": "https://github.com/hexgrad/kokoro",
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+        "commercialUse": "yes",
+        "note": "Apache-licensed weights and code. Text to speech only: no voice cloning; you pick from built-in voices."
+      },
+      "hardware": {
+        "appleSilicon": "Runs on M1-M4 GPU with PYTORCH_ENABLE_MPS_FALLBACK=1 (per the GitHub README). The README only documents espeak-ng install for Linux and Windows.",
+        "nvidia": "Not stated; 82M parameters is very small.",
+        "minVramGb": null,
+        "cpuOnly": true
+      },
+      "quality": "Very light and fast, with natural-sounding preset voices in 9 language variants. It cannot reproduce your own voice.",
+      "setup": {
+        "via": "pip",
+        "commands": [
+          "pip install kokoro>=0.9.4 soundfile",
+          "apt-get -qq -y install espeak-ng"
+        ]
+      },
+      "verified": "2026-12-10"
+    }
+  ]
+}

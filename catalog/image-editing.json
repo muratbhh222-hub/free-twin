@@ -1,0 +1,118 @@
+{
+  "id": "image-editing",
+  "name": "Image editing",
+  "description": "Changes an existing image from a written instruction, e.g. add or remove objects, change style, edit text in the picture.",
+  "signals": {
+    "strong": [
+      "ai photo editor",
+      "ai image editor",
+      "edit images with text",
+      "edit photos with prompts",
+      "instruction-based editing",
+      "image editing",
+      "remove objects",
+      "object remover",
+      "inpainting",
+      "magic eraser",
+      "replace background with ai"
+    ],
+    "weak": [
+      "photo editor",
+      "retouch",
+      "edit photos",
+      "change style",
+      "style transfer",
+      "product photos",
+      "generative fill"
+    ]
+  },
+  "models": [
+    {
+      "id": "flux-1-kontext-dev",
+      "name": "FLUX.1 Kontext [dev]",
+      "org": "Black Forest Labs",
+      "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev",
+      "repoUrl": "https://github.com/black-forest-labs/flux",
+      "license": {
+        "name": "FLUX.1 [dev] Non-Commercial License",
+        "url": "https://github.com/black-forest-labs/flux/blob/main/model_licenses/LICENSE-FLUX1-dev",
+        "commercialUse": "no",
+        "note": "Weights are non-commercial and gated (accept license + Acceptable Use Policy on Hugging Face). The card says outputs may be used commercially, but commercial deployment of the model needs a license from BFL. Code repo license differs; the weights license governs."
+      },
+      "hardware": {
+        "appleSilicon": "mflux (MLX, MIT) lists Kontext edit support for FLUX.1 with quantization; RAM needs not stated. Diffusers on MPS is the generic alternative.",
+        "nvidia": "VRAM not stated on the model card (it points to Diffusers docs for VRAM saving). 12B parameters in BF16.",
+        "minVramGb": null,
+        "cpuOnly": false
+      },
+      "quality": "Good at targeted edits (\"add a hat to the cat\"), character and style consistency, and several edits in a row with little drift; close to paid editors for simple changes, weaker on precise text edits.",
+      "setup": {
+        "via": "pip",
+        "commands": [
+          "pip install -U diffusers transformers accelerate",
+          "pip install git+https://github.com/huggingface/diffusers.git",
+          "uv tool install --upgrade mflux"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "qwen-image-edit-2511",
+      "name": "Qwen-Image-Edit-2511",
+      "org": "Alibaba Qwen",
+      "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511",
+      "repoUrl": "https://github.com/QwenLM/Qwen-Image",
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "commercialUse": "yes",
+        "note": "Model card states Apache 2.0; no revenue cap or usage gate. Successor to Qwen-Image-Edit and Qwen-Image-Edit-2509 (same license)."
+      },
+      "hardware": {
+        "appleSilicon": "Not stated on the 2511 card (the original Qwen-Image-Edit card mentions switching to \"mps\"). mflux (MLX) lists edit capabilities for Qwen Image; RAM needs not stated.",
+        "nvidia": "VRAM not stated. 20B parameters in BF16 (weights alone roughly 40 GB), so consumer GPUs need quantized or offloaded variants.",
+        "minVramGb": null,
+        "cpuOnly": false
+      },
+      "quality": "Strong open editor for semantic edits, bilingual text editing in images and multi-image fusion (e.g. two portraits into one group shot), with improved identity consistency over 2509; very heavy to run locally.",
+      "setup": {
+        "via": "pip",
+        "commands": [
+          "pip install git+https://github.com/huggingface/diffusers",
+          "pip install -U transformers accelerate"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "omnigen2",
+      "name": "OmniGen2",
+      "org": "VectorSpaceLab (BAAI)",
+      "sourceUrl": "https://github.com/VectorSpaceLab/OmniGen2",
+      "repoUrl": "https://github.com/VectorSpaceLab/OmniGen2",
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "commercialUse": "yes",
+        "note": "Code repo is Apache-2.0; the weights card (huggingface.co/OmniGen2/OmniGen2) also states Apache 2.0."
+      },
+      "hardware": {
+        "appleSilicon": "Not mentioned in the README or model card; install instructions target CUDA (cu124 PyTorch, optional flash-attn).",
+        "nvidia": "About 17 GB VRAM natively (RTX 3090 class). Model CPU offload cuts VRAM by nearly 50%; sequential CPU offload gets under 3 GB but is much slower.",
+        "minVramGb": 17,
+        "cpuOnly": false
+      },
+      "quality": "4B all-in-one model for instruction editing and in-context generation (combining people, objects, scenes); lighter than Qwen or FLUX editors, but output quality is a step below them.",
+      "setup": {
+        "via": "git",
+        "commands": [
+          "git clone git@github.com:VectorSpaceLab/OmniGen2.git",
+          "cd OmniGen2",
+          "pip install torch==2.6.0 torchvision --extra-index-url https://download.pytorch.org/whl/cu124",
+          "pip install -r requirements.txt"
+        ]
+      },
+      "verified": "2026-12-10"
+    }
+  ]
+}

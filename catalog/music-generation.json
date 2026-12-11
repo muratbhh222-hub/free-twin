@@ -1,0 +1,145 @@
+{
+  "id": "music-generation",
+  "name": "Music generation",
+  "description": "Generates music, and in some models full songs with sung lyrics, from a text prompt.",
+  "signals": {
+    "strong": [
+      "ai music generator",
+      "ai music",
+      "text to music",
+      "text-to-music",
+      "generate music",
+      "ai song generator",
+      "lyrics to song",
+      "make a song"
+    ],
+    "weak": [
+      "royalty-free music",
+      "background music",
+      "soundtrack",
+      "beat maker",
+      "jingle",
+      "sound effects",
+      "instrumental"
+    ]
+  },
+  "models": [
+    {
+      "id": "musicgen",
+      "name": "MusicGen (AudioCraft)",
+      "org": "Meta (FAIR)",
+      "sourceUrl": "https://github.com/facebookresearch/audiocraft",
+      "repoUrl": "https://github.com/facebookresearch/audiocraft",
+      "license": {
+        "name": "MIT (code); CC-BY-NC 4.0 (model weights)",
+        "url": "https://github.com/facebookresearch/audiocraft/blob/main/LICENSE_weights",
+        "commercialUse": "no",
+        "note": "AudioCraft code is MIT, but the MusicGen/AudioGen weights are CC-BY-NC 4.0. The weights license wins: non-commercial only."
+      },
+      "hardware": {
+        "appleSilicon": "Not mentioned in the README.",
+        "nvidia": "Not stated in the README. Requires Python 3.9 and PyTorch 2.1.0.",
+        "minVramGb": null,
+        "cpuOnly": false
+      },
+      "quality": "Instrumental clips with decent text and melody control. No vocals, and noticeably below paid song generators.",
+      "setup": {
+        "via": "pip",
+        "commands": [
+          "python -m pip install 'torch==2.1.0'",
+          "python -m pip install setuptools wheel",
+          "python -m pip install -U audiocraft",
+          "conda install \"ffmpeg<5\" -c conda-forge"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "stable-audio-open-1.0",
+      "name": "Stable Audio Open 1.0",
+      "org": "Stability AI",
+      "sourceUrl": "https://huggingface.co/stabilityai/stable-audio-open-1.0",
+      "repoUrl": "https://github.com/Stability-AI/stable-audio-tools",
+      "license": {
+        "name": "Stability AI Community License",
+        "url": "https://huggingface.co/stabilityai/stable-audio-open-1.0/blob/main/LICENSE.md",
+        "commercialUse": "conditional",
+        "note": "Free for research, non-commercial and commercial use under USD 1M annual revenue (per stability.ai/license). Above that you need an Enterprise License. The Acceptable Use Policy applies, and the Hugging Face repo is gated (login + agreement)."
+      },
+      "hardware": {
+        "appleSilicon": "Not stated; the example code picks CUDA, else falls back to CPU.",
+        "nvidia": "Not stated; 1B parameters, the diffusers example loads it in float16 on CUDA.",
+        "minVramGb": null,
+        "cpuOnly": false
+      },
+      "quality": "Up to 47 seconds of 44.1 kHz stereo. Better at sound effects and field recordings than music, and it cannot generate realistic vocals.",
+      "setup": {
+        "via": "pip",
+        "commands": [
+          "pip install -U diffusers"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "ace-step",
+      "name": "ACE-Step v1 (3.5B)",
+      "org": "ACE-Step (repo now under ACE-Music)",
+      "sourceUrl": "https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B",
+      "repoUrl": "https://github.com/ace-step/ACE-Step",
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://github.com/ace-step/ACE-Step/blob/main/LICENSE",
+        "commercialUse": "yes",
+        "note": "Code (GitHub) and the v1-3.5B weights (Hugging Face card) are both Apache-2.0. The card's out-of-scope list excludes generating copyrighted content and passing AI music off as human-made. A v1.5 was announced on 2026-01-28 and is not covered here."
+      },
+      "hardware": {
+        "appleSilicon": "Runs on Mac (M2 Max: 2.27x real-time at 27 steps, i.e. ~26 s per minute of audio). Use --bf16 false on macOS.",
+        "nvidia": "Max VRAM down to 8 GB with --cpu_offload true --overlapped_decode true. RTX 4090: 1 minute of audio in ~1.7 s.",
+        "minVramGb": 8,
+        "cpuOnly": false
+      },
+      "quality": "Full songs with sung lyrics ([verse]/[chorus] tags) in 19 languages, and fast. Vocals and mixes still trail paid tools like Suno.",
+      "setup": {
+        "via": "git",
+        "commands": [
+          "git clone https://github.com/ace-step/ACE-Step.git && cd ACE-Step",
+          "conda create -n ace_step python=3.10 -y && conda activate ace_step",
+          "pip install -e .",
+          "acestep --port 7865"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "yue2",
+      "name": "YuE2",
+      "org": "Multimodal Art Projection (M-A-P)",
+      "sourceUrl": "https://github.com/multimodal-art-projection/YuE",
+      "repoUrl": "https://github.com/multimodal-art-projection/YuE",
+      "license": {
+        "name": "Apache-2.0 (code); CC BY-NC 4.0 with additional creator permission (weights)",
+        "url": "https://github.com/multimodal-art-projection/YuE/blob/main/MODEL_LICENSE",
+        "commercialUse": "conditional",
+        "note": "The weights are CC BY-NC 4.0, but an extra creator permission lets individual users, content creators and musicians monetise outputs without royalties. Companies need a commercial license from the authors. Illegal, deceptive or unethical use is prohibited."
+      },
+      "hardware": {
+        "appleSilicon": "Experimental MPS path (macOS 14+, PyTorch pinned on macOS). The docs say native Mac generation is still pending acceptance.",
+        "nvidia": "Quick start needs an NVIDIA GPU with BF16 and 24 GB VRAM. An experimental --low-vram path completed songs on an 8 GB RTX 5060 laptop.",
+        "minVramGb": 24,
+        "cpuOnly": false
+      },
+      "quality": "Lyrics plus a style prompt in, a full song with vocals and accompaniment out. Heavy and slow, and output quality varies.",
+      "setup": {
+        "via": "git",
+        "commands": [
+          "git clone https://github.com/multimodal-art-projection/YuE.git && cd YuE",
+          "python3.12 -m venv .venv && source .venv/bin/activate",
+          "python -m pip install .",
+          "python examples/generate.py --output outputs/first-song"
+        ]
+      },
+      "verified": "2026-12-10"
+    }
+  ]
+}

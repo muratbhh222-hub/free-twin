@@ -1,0 +1,141 @@
+{
+  "id": "text-generation",
+  "name": "Text generation (local chat and writing assistant)",
+  "description": "Runs a large language model locally for chat, writing, summarising and rewriting text, typically via Ollama or LM Studio.",
+  "signals": {
+    "strong": [
+      "ai writing assistant",
+      "chatbot",
+      "ai chat",
+      "ai copywriter",
+      "ai writer",
+      "chat assistant",
+      "gpt",
+      "llm"
+    ],
+    "weak": [
+      "rewrite",
+      "summarize",
+      "paraphrase",
+      "blog post generator",
+      "email writer",
+      "grammar",
+      "brainstorm",
+      "ask anything"
+    ]
+  },
+  "models": [
+    {
+      "id": "qwen3",
+      "name": "Qwen3 (0.6B to 235B)",
+      "org": "Alibaba Qwen",
+      "sourceUrl": "https://ollama.com/library/qwen3",
+      "repoUrl": "https://huggingface.co/Qwen/Qwen3-8B",
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "commercialUse": "yes",
+        "note": "The Ollama page shows no license. Apache-2.0 is taken from the Qwen/Qwen3-8B Hugging Face card."
+      },
+      "hardware": {
+        "appleSilicon": "Runs via Ollama, LM Studio or MLX-LM (named on the HF card). The default 8b tag is a 5.2 GB download and fits in 16 GB unified memory; 30b is 19 GB.",
+        "nvidia": "Not stated; size the GPU to the download size (5.2 GB for 8b, 9.3 GB for 14b, 20 GB for 32b) plus context.",
+        "minVramGb": null,
+        "cpuOnly": false
+      },
+      "quality": "Strong multilingual (100+ languages) all-rounder with thinking and non-thinking modes. The 8B is good for drafting, but well short of frontier paid chat models.",
+      "setup": {
+        "via": "ollama",
+        "commands": [
+          "ollama run qwen3",
+          "ollama run qwen3:30b"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "gpt-oss-20b",
+      "name": "gpt-oss 20B / 120B",
+      "org": "OpenAI",
+      "sourceUrl": "https://ollama.com/library/gpt-oss",
+      "repoUrl": "https://huggingface.co/openai/gpt-oss-20b",
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "commercialUse": "yes",
+        "note": "Apache-2.0 per both the Ollama page and the Hugging Face card. It must be prompted with OpenAI's harmony format; Ollama and LM Studio handle this for you."
+      },
+      "hardware": {
+        "appleSilicon": "The 20b tag (14 GB download, MXFP4 MoE) runs within 16 GB of memory, so a 16 GB Mac is the bare minimum and 24 GB+ is comfortable. Ollama and LM Studio are listed as run options.",
+        "nvidia": "20b in ~16 GB; 120b (65 GB) fits on a single 80 GB GPU.",
+        "minVramGb": 16,
+        "cpuOnly": false
+      },
+      "quality": "A reasoning model with 128K context and good tool use. The 20B is one of the strongest options that fits on a 16 GB machine, but it is English-centric.",
+      "setup": {
+        "via": "ollama",
+        "commands": [
+          "ollama run gpt-oss:20b",
+          "ollama run gpt-oss:120b"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "mistral-small-3.2",
+      "name": "Mistral Small 3.2 (24B)",
+      "org": "Mistral AI",
+      "sourceUrl": "https://ollama.com/library/mistral-small3.2",
+      "repoUrl": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "commercialUse": "yes",
+        "note": "The Ollama page shows no license. Apache-2.0 is taken from the Mistral-Small-3.2-24B-Instruct-2506 Hugging Face card."
+      },
+      "hardware": {
+        "appleSilicon": "The Ollama build is a 15 GB download, so plan on a 24 GB+ Mac.",
+        "nvidia": "Full bf16/fp16 needs ~55 GB of GPU RAM per the HF card. The quantized Ollama build is 15 GB.",
+        "minVramGb": null,
+        "cpuOnly": false
+      },
+      "quality": "Solid writing and instruction following with 128K context, plus image input (vision). European languages are a strength.",
+      "setup": {
+        "via": "ollama",
+        "commands": [
+          "ollama run mistral-small3.2",
+          "ollama run mistral-small3.2:24b"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "llama-3.2",
+      "name": "Llama 3.2 (1B / 3B)",
+      "org": "Meta",
+      "sourceUrl": "https://ollama.com/library/llama3.2",
+      "repoUrl": "https://ollama.com/library/llama3.2",
+      "license": {
+        "name": "Llama 3.2 Community License Agreement",
+        "url": "https://dev.meta.ai/llama/llama3_2/license",
+        "commercialUse": "conditional",
+        "note": "Commercial use is allowed. Products with more than 700M monthly active users need a separate license from Meta, and you must display 'Built with Llama' when distributing. You must follow Meta's Acceptable Use Policy, and models trained on Llama outputs must have names starting with 'Llama'."
+      },
+      "hardware": {
+        "appleSilicon": "Tiny: the 3b tag is a 2.0 GB download and 1b is 1.3 GB, so it runs on any Apple Silicon Mac via Ollama.",
+        "nvidia": "Not stated; a few GB is enough.",
+        "minVramGb": null,
+        "cpuOnly": true
+      },
+      "quality": "Small and fast, fine for simple rewriting and summaries in 8 official languages (incl. German). Clearly weaker at reasoning and long-form writing than the larger models here.",
+      "setup": {
+        "via": "ollama",
+        "commands": [
+          "ollama run llama3.2",
+          "ollama run llama3.2:1b"
+        ]
+      },
+      "verified": "2026-12-10"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "image-to-video",
+  "name": "Image to video",
+  "description": "Animates a still image into a short video clip, optionally guided by a text prompt.",
+  "signals": {
+    "strong": [
+      "image to video",
+      "image-to-video",
+      "animate your photo",
+      "photo to video",
+      "picture to video",
+      "animate image",
+      "bring photos to life",
+      "animate a still image"
+    ],
+    "weak": [
+      "animate",
+      "living photo",
+      "moving photo",
+      "ai animation",
+      "motion from photo",
+      "video from image"
+    ]
+  },
+  "models": [
+    {
+      "id": "ltx-2",
+      "name": "LTX-2 (LTX-2.3 weights; LTX-2.5 also published)",
+      "org": "Lightricks",
+      "sourceUrl": "https://huggingface.co/Lightricks/LTX-2.3",
+      "repoUrl": "https://github.com/Lightricks/LTX-2",
+      "license": {
+        "name": "LTX-2 Community License Agreement",
+        "url": "https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2",
+        "commercialUse": "conditional",
+        "note": "Code is Apache-2.0, but the weights are not. Free for any purpose (including commercial) if your company and its affiliates together make under $10M annual revenue; above that you need a paid commercial license. An acceptable-use list applies (e.g. no military use, no medical advice, no non-consensual deepfakes), sanctioned countries are excluded. LTX-2.5 weights use the LTX-2.x Community License with the same $10M threshold. The Gemma text encoder stays under Google's terms. The MLX port (ltx-2-mlx) is MIT for its code only."
+      },
+      "hardware": {
+        "appleSilicon": "Runs natively via the MLX port ltx-2-mlx (Apple Silicon, Python 3.11+, ffmpeg). The int4 pack dgrauet/ltx-2.3-mlx-q4 with --low-ram fits a 16 GB Mac; measured on an M5 16 GB: ~4.5 min for a 4 s 576x1024 clip, ~7 GB peak RAM. 32 GB+ recommended for int8.",
+        "nvidia": "Upstream repo targets Linux + CUDA (tested CUDA > 12.7). 22B-parameter model; no minimum VRAM stated. fp8 quantization and CPU/disk offload options reduce memory.",
+        "minVramGb": null,
+        "cpuOnly": false
+      },
+      "quality": "Fast distilled pipeline and it can generate synchronized audio in the same pass. Short clips are usable for social content, but detail and motion consistency at int4 on a Mac stay below top paid tools.",
+      "setup": {
+        "via": "git",
+        "commands": [
+          "git clone https://github.com/dgrauet/ltx-2-mlx.git",
+          "cd ltx-2-mlx && uv sync --all-extras",
+          "ltx-2-mlx generate -p \"Animate this\" --image photo.jpg --distilled -f 97 --frame-rate 24 -H 1024 -W 576 --model dgrauet/ltx-2.3-mlx-q4 --low-ram --no-audio -o animated.mp4"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "wan2.2-ti2v-5b",
+      "name": "Wan2.2 TI2V-5B (text+image to video)",
+      "org": "Wan-AI (Alibaba)",
+      "sourceUrl": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+      "repoUrl": "https://github.com/Wan-Video/Wan2.2",
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://github.com/Wan-Video/Wan2.2/blob/main/LICENSE.txt",
+        "commercialUse": "yes",
+        "note": "Code and weights under plain Apache-2.0. The README asks users not to generate illegal or harmful content. Wan 2.2 is the newest Wan flagship with public weights; later Wan versions are API-only."
+      },
+      "hardware": {
+        "appleSilicon": "Not supported by the official repo (CUDA-oriented PyTorch code); no Apple Silicon path documented.",
+        "nvidia": "TI2V-5B: at least 24 GB VRAM (e.g. RTX 4090) with offload flags; 5 s 720p clip in under 9 min on one consumer GPU per the card. The bigger A14B T2V/I2V models need about 80 GB on a single GPU.",
+        "minVramGb": 24,
+        "cpuOnly": false
+      },
+      "quality": "720p at 24 fps from one unified model; the 5B variant trades some quality for fitting on a single 24 GB card. The A14B MoE models are Wan's stronger option but need datacenter GPUs.",
+      "setup": {
+        "via": "git",
+        "commands": [
+          "git clone https://github.com/Wan-Video/Wan2.2.git && cd Wan2.2",
+          "pip install -r requirements.txt",
+          "huggingface-cli download Wan-AI/Wan2.2-TI2V-5B --local-dir ./Wan2.2-TI2V-5B",
+          "python generate.py --task ti2v-5B --size 1280*704 --ckpt_dir ./Wan2.2-TI2V-5B --offload_model True --convert_model_dtype --t5_cpu --image examples/i2v_input.JPG --prompt \"Summer beach vacation style, a white cat wearing sunglasses sits on a surfboard.\""
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "hunyuanvideo-1.5",
+      "name": "HunyuanVideo-1.5",
+      "org": "Tencent Hunyuan",
+      "sourceUrl": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
+      "repoUrl": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5",
+      "license": {
+        "name": "Tencent Hunyuan Community License Agreement",
+        "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5/blob/main/LICENSE",
+        "commercialUse": "conditional",
+        "note": "The license explicitly does NOT apply in the European Union, the United Kingdom or South Korea; use there is unlicensed (this rules it out for EU-based users, including Germany). Elsewhere commercial use is allowed, but products above 100 million monthly active users must request a license from Tencent. An acceptable-use list applies (e.g. no military use, AI-generated content must be labeled in public contexts)."
+      },
+      "hardware": {
+        "appleSilicon": "Not supported: the repo requires Linux and an NVIDIA GPU with CUDA.",
+        "nvidia": "Minimum 14 GB VRAM with model offloading enabled (model card); 8.3B parameters, 480p/720p output, 1080p via super-resolution models. Also needs separate text/vision encoders (Qwen2.5-VL-7B, byT5, and a SigLIP encoder from the gated FLUX.1-Redux-dev repo).",
+        "minVramGb": 14,
+        "cpuOnly": false
+      },
+      "quality": "Relatively small (8.3B) model that targets consumer GPUs while offering 480p/720p T2V and I2V. Setup is heavier than most because several separate encoders must be downloaded.",
+      "setup": {
+        "via": "git",
+        "commands": [
+          "git clone https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5.git && cd HunyuanVideo-1.5",
+          "pip install -r requirements.txt",
+          "hf download tencent/HunyuanVideo-1.5 --local-dir ./ckpts",
+          "torchrun --nproc_per_node=1 generate.py --prompt \"A girl holding a paper with words \\\"Hello, world!\\\"\" --image_path /path/to/image.png --resolution 480p --aspect_ratio 16:9 --seed 1 --rewrite false --model_path ./ckpts --output_path ./outputs/output.mp4"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "cogvideox1.5-5b-i2v",
+      "name": "CogVideoX1.5-5B-I2V",
+      "org": "Zhipu AI / THUDM (zai-org)",
+      "sourceUrl": "https://huggingface.co/zai-org/CogVideoX1.5-5B-I2V",
+      "repoUrl": "https://github.com/zai-org/CogVideo",
+      "license": {
+        "name": "The CogVideoX License",
+        "url": "https://huggingface.co/zai-org/CogVideoX1.5-5B-I2V/blob/main/LICENSE",
+        "commercialUse": "conditional",
+        "note": "Code is Apache-2.0 (and the older CogVideoX-2B weights are Apache-2.0), but these 5B weights use a custom license: free for academic research; commercial use requires registering for a free basic commercial license and is capped at 1 million visits per month, beyond which you must contact Zhipu. No military or illegal use; governed by PRC law."
+      },
+      "hardware": {
+        "appleSilicon": "No Apple Silicon/MPS support documented; memory figures were measured on NVIDIA A100/H100 only.",
+        "nvidia": "Diffusers BF16 from about 9 GB single GPU with sequential CPU offload and VAE tiling enabled; ~1000 s for a 5 s clip at 50 steps on an A100. Disabling offload roughly triples VRAM.",
+        "minVramGb": 9,
+        "cpuOnly": false
+      },
+      "quality": "Older model (released November 2024): 1360x768 at 16 fps, 5 or 10 s clips, English prompts only. Low VRAM needs, but visibly behind newer open models like Wan 2.2 and LTX-2.",
+      "setup": {
+        "via": "git",
+        "commands": [
+          "git clone https://github.com/zai-org/CogVideo.git && cd CogVideo",
+          "pip install -r requirements.txt",
+          "python inference/cli_demo.py --prompt \"A girl riding a bike.\" --model_path THUDM/CogVideoX1.5-5B-I2V --generate_type \"i2v\" --image_or_video_path photo.jpg"
+        ]
+      },
+      "verified": "2026-12-10"
+    }
+  ]
+}

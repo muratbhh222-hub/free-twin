@@ -1,0 +1,141 @@
+{
+  "id": "background-removal",
+  "name": "Background removal",
+  "description": "Cuts the main subject out of a photo and makes the background transparent.",
+  "signals": {
+    "strong": [
+      "remove background",
+      "background remover",
+      "background removal",
+      "remove bg",
+      "transparent background",
+      "cut out image",
+      "erase background",
+      "background eraser"
+    ],
+    "weak": [
+      "product photos",
+      "cutout",
+      "png",
+      "white background",
+      "isolate subject",
+      "photo editor"
+    ]
+  },
+  "models": [
+    {
+      "id": "rembg",
+      "name": "rembg",
+      "org": "Daniel Gatis (open source)",
+      "sourceUrl": "https://github.com/danielgatis/rembg",
+      "repoUrl": "https://github.com/danielgatis/rembg",
+      "license": {
+        "name": "MIT (tool); model weights carry their own licenses",
+        "url": "https://opensource.org/license/mit",
+        "commercialUse": "conditional",
+        "note": "The rembg code is MIT, but the README says the default model is now bria-rmbg (BRIA RMBG-2.0, paid agreement for commercial use). For commercial work pick a permissive model with -m, e.g. birefnet-general (BiRefNet, MIT) or u2net, and check each model's source license."
+      },
+      "hardware": {
+        "appleSilicon": "Runs via ONNX Runtime with the rembg[cpu] install; the README does not mention Apple GPU acceleration.",
+        "nvidia": "Optional rembg[gpu] install (onnxruntime-gpu, CUDA, cuDNN). VRAM not stated.",
+        "minVramGb": null,
+        "cpuOnly": true
+      },
+      "quality": "Practical one-command CLI/library/HTTP server wrapping many models; with BiRefNet models results are close to paid removers, hair and fine edges still need alpha matting.",
+      "setup": {
+        "via": "pip",
+        "commands": [
+          "pip install \"rembg[cpu,cli]\"",
+          "rembg i -m birefnet-general input.png output.png",
+          "rembg p path/to/input path/to/output"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "birefnet",
+      "name": "BiRefNet",
+      "org": "Peng Zheng et al.",
+      "sourceUrl": "https://github.com/ZhengPeng7/BiRefNet",
+      "repoUrl": "https://github.com/ZhengPeng7/BiRefNet",
+      "license": {
+        "name": "MIT",
+        "url": "https://opensource.org/license/mit",
+        "commercialUse": "yes",
+        "note": "Code repo is MIT and the weights card (huggingface.co/ZhengPeng7/BiRefNet) is also tagged MIT."
+      },
+      "hardware": {
+        "appleSilicon": "Not mentioned by the authors (sample code uses CUDA). Usable on a Mac via rembg's birefnet-* ONNX models on CPU.",
+        "nvidia": "About 5.5 GB GPU memory for 1024x1024 inference per README; 3.5 GB in FP16 (efficiency table). 17 FPS at 1024x1024 on an RTX 4090.",
+        "minVramGb": 4,
+        "cpuOnly": false
+      },
+      "quality": "State-of-the-art open segmentation backbone (also the base of BRIA RMBG-2.0), with variants for general use, portraits, matting, high-res (2048) and a faster lite model.",
+      "setup": {
+        "via": "git",
+        "commands": [
+          "git clone https://github.com/ZhengPeng7/BiRefNet.git",
+          "cd BiRefNet",
+          "pip install -r requirements.txt"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "bria-rmbg-2-0",
+      "name": "BRIA RMBG-2.0",
+      "org": "BRIA AI",
+      "sourceUrl": "https://huggingface.co/briaai/RMBG-2.0",
+      "repoUrl": "https://huggingface.co/briaai/RMBG-2.0",
+      "license": {
+        "name": "CC BY-NC 4.0 (bria-rmbg-2.0)",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/deed.en",
+        "commercialUse": "no",
+        "note": "Non-commercial only; gated behind a form. Commercial use requires a paid agreement with BRIA (self-hosted license or their API). Built on the BiRefNet architecture."
+      },
+      "hardware": {
+        "appleSilicon": "Not stated. Sample code falls back to CPU when CUDA is absent; Transformers.js version also available.",
+        "nvidia": "VRAM not stated. 0.2B parameters, input resized to 1024x1024.",
+        "minVramGb": null,
+        "cpuOnly": true
+      },
+      "quality": "BRIA says it rivals leading source-available models and improves on RMBG-1.4; no numeric benchmarks on the card, only comparison images.",
+      "setup": {
+        "via": "pip",
+        "commands": [
+          "pip install -U transformers accelerate",
+          "pip install torch torchvision pillow kornia"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "bria-rmbg-1-4",
+      "name": "BRIA RMBG-1.4",
+      "org": "BRIA AI",
+      "sourceUrl": "https://huggingface.co/briaai/RMBG-1.4",
+      "repoUrl": "https://huggingface.co/briaai/RMBG-1.4",
+      "license": {
+        "name": "bria-rmbg-1.4",
+        "url": "https://bria.ai/bria-huggingface-model-license-agreement/",
+        "commercialUse": "no",
+        "note": "Creative Commons non-commercial license; commercial use needs a purchased agreement with BRIA."
+      },
+      "hardware": {
+        "appleSilicon": "Not stated. Sample code falls back to CPU without CUDA; small enough (44M params) to run on CPU.",
+        "nvidia": "VRAM not stated. 44.1M parameters (IS-Net based), input 1024x1024.",
+        "minVramGb": null,
+        "cpuOnly": true
+      },
+      "quality": "Older, lighter IS-Net-based model; clearly behind RMBG-2.0 and BiRefNet on fine edges.",
+      "setup": {
+        "via": "pip",
+        "commands": [
+          "pip install -qr https://huggingface.co/briaai/RMBG-1.4/resolve/main/requirements.txt",
+          "pip install -U transformers accelerate"
+        ]
+      },
+      "verified": "2026-12-10"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "lip-sync",
+  "name": "Lip sync",
+  "description": "Re-animates the mouth in a video or photo so it matches a given speech audio track.",
+  "signals": {
+    "strong": [
+      "lip sync",
+      "lip-sync",
+      "lipsync",
+      "ai lip sync",
+      "talking head",
+      "talking avatar",
+      "dubbing with lip sync"
+    ],
+    "weak": [
+      "ai avatar",
+      "video dubbing",
+      "dub video",
+      "talking photo",
+      "make photo talk",
+      "ai presenter",
+      "spokesperson video"
+    ]
+  },
+  "models": [
+    {
+      "id": "wav2lip",
+      "name": "Wav2Lip",
+      "org": "Rudrabha Mukhopadhyay & K R Prajwal (now Sync Labs)",
+      "sourceUrl": "https://github.com/Rudrabha/Wav2Lip",
+      "repoUrl": "https://github.com/Rudrabha/Wav2Lip",
+      "license": {
+        "name": "Personal/research/non-commercial use only (per README)",
+        "url": "https://github.com/Rudrabha/Wav2Lip",
+        "commercialUse": "no",
+        "note": "The README restricts use to personal/research/non-commercial purposes and says any commercial use is strictly prohibited because the models were trained on LRS2. Commercial users are sent to Sync Labs' paid API. It also needs the S3FD face detector checkpoint."
+      },
+      "hardware": {
+        "appleSilicon": "Not stated.",
+        "nvidia": "Not stated. The model is small, but the README targets old Python 3.6 environments.",
+        "minVramGb": null,
+        "cpuOnly": false
+      },
+      "quality": "Accurate mouth sync but a blurry, low-resolution mouth region. It looks dated next to paid tools and newer diffusion models.",
+      "setup": {
+        "via": "git",
+        "commands": [
+          "git clone https://github.com/Rudrabha/Wav2Lip && cd Wav2Lip",
+          "pip install -r requirements.txt",
+          "python inference.py --checkpoint_path <ckpt> --face <video.mp4> --audio <audio.wav>"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "latentsync",
+      "name": "LatentSync 1.6",
+      "org": "ByteDance",
+      "sourceUrl": "https://github.com/bytedance/LatentSync",
+      "repoUrl": "https://github.com/bytedance/LatentSync",
+      "license": {
+        "name": "Apache-2.0 (code); openrail++ (weights, per Hugging Face card)",
+        "url": "https://huggingface.co/ByteDance/LatentSync-1.6",
+        "commercialUse": "no",
+        "note": "Code is Apache-2.0 and the LatentSync weights are openrail++ (use-based restrictions). Inference also calls InsightFace FaceAnalysis (detection + 106 landmarks) in latentsync/utils/face_detector.py. InsightFace says its pretrained models are for non-commercial research only and that buffalo_l needs a commercial licence. Marked 'no' until you license InsightFace or swap the detector."
+      },
+      "hardware": {
+        "appleSilicon": "Not stated; the face detector is hard-coded to CUDAExecutionProvider and setup uses onnxruntime-gpu, so expect CUDA only.",
+        "nvidia": "Minimum 18 GB VRAM for v1.6 inference (8 GB for v1.5).",
+        "minVramGb": 18,
+        "cpuOnly": false
+      },
+      "quality": "Diffusion-based, sharper mouths than Wav2Lip at 512x512 with good temporal consistency. Among the best open options, but slower.",
+      "setup": {
+        "via": "git",
+        "commands": [
+          "git clone https://github.com/bytedance/LatentSync && cd LatentSync",
+          "source setup_env.sh",
+          "python gradio_app.py"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "musetalk",
+      "name": "MuseTalk 1.5",
+      "org": "Tencent Music (TMElyralab / Lyra Lab)",
+      "sourceUrl": "https://github.com/TMElyralab/MuseTalk",
+      "repoUrl": "https://github.com/TMElyralab/MuseTalk",
+      "license": {
+        "name": "MIT (code); weights 'available for any purpose, even commercially'",
+        "url": "https://github.com/TMElyralab/MuseTalk/blob/main/LICENSE",
+        "commercialUse": "conditional",
+        "note": "Code is MIT and the README says the weights may be used commercially. It also says the weights were trained on HDTF plus a private dataset, and tells users to talk to the HDTF owners about commercialisation. Bundled models (whisper, sd-vae-ft-mse, DWPose, face-parse-bisenet, S3FD) keep their own licences. No InsightFace dependency found in requirements.txt."
+      },
+      "hardware": {
+        "appleSilicon": "Not mentioned; all documented setups are Linux or Windows with CUDA.",
+        "nvidia": "Real-time 30fps+ on a V100. Also runs on a 4 GB RTX 3050 Ti laptop in fp16 (8-second clip in about 5 minutes).",
+        "minVramGb": 4,
+        "cpuOnly": false
+      },
+      "quality": "Real-time capable, with acceptable mouth detail for avatars and dubbing drafts. Not at the level of paid lip-sync tools on close-ups.",
+      "setup": {
+        "via": "git",
+        "commands": [
+          "conda create -n MuseTalk python==3.10 && conda activate MuseTalk",
+          "pip install -r requirements.txt",
+          "sh ./download_weights.sh",
+          "sh inference.sh v1.5 normal"
+        ]
+      },
+      "verified": "2026-12-10"
+    }
+  ]
+}

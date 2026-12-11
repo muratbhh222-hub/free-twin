@@ -1,0 +1,116 @@
+{
+  "id": "image-upscaling",
+  "name": "Image upscaling",
+  "description": "Enlarges low-resolution images (typically 2x-4x) and restores detail.",
+  "signals": {
+    "strong": [
+      "upscale",
+      "image upscaler",
+      "ai upscaler",
+      "upscale image",
+      "enhance resolution",
+      "increase resolution",
+      "super resolution",
+      "super-resolution",
+      "4x upscale"
+    ],
+    "weak": [
+      "enhance",
+      "sharpen",
+      "hd",
+      "4k",
+      "unblur",
+      "photo enhancer",
+      "restore old photos",
+      "low resolution"
+    ]
+  },
+  "models": [
+    {
+      "id": "real-esrgan",
+      "name": "Real-ESRGAN",
+      "org": "Xintao Wang et al. (Tencent ARC)",
+      "sourceUrl": "https://github.com/xinntao/Real-ESRGAN",
+      "repoUrl": "https://github.com/xinntao/Real-ESRGAN",
+      "license": {
+        "name": "BSD-3-Clause",
+        "url": "https://opensource.org/license/bsd-3-clause",
+        "commercialUse": "yes",
+        "note": "Code and the released weights (RealESRGAN_x4plus, anime models) come from the same BSD-3-Clause repo. Optional --face_enhance pulls in GFPGAN, check its license separately."
+      },
+      "hardware": {
+        "appleSilicon": "Portable macOS ncnn-vulkan executable in the releases, no CUDA or PyTorch needed; the README does not separately mention Apple Silicon.",
+        "nvidia": "ncnn-vulkan build runs on Intel/AMD/Nvidia GPUs via Vulkan; Python version uses PyTorch (fp16 by default). VRAM not stated.",
+        "minVramGb": null,
+        "cpuOnly": true
+      },
+      "quality": "The de-facto open standard for 4x photo and anime upscaling; solid on real-world degradation but can look over-smoothed or painterly compared with paid tools like Topaz.",
+      "setup": {
+        "via": "git",
+        "commands": [
+          "git clone https://github.com/xinntao/Real-ESRGAN.git",
+          "cd Real-ESRGAN",
+          "pip install basicsr facexlib gfpgan && pip install -r requirements.txt && python setup.py develop",
+          "python inference_realesrgan.py -n RealESRGAN_x4plus -i inputs"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "upscayl",
+      "name": "Upscayl",
+      "org": "Upscayl (open source)",
+      "sourceUrl": "https://github.com/upscayl/upscayl",
+      "repoUrl": "https://github.com/upscayl/upscayl",
+      "license": {
+        "name": "AGPL-3.0",
+        "url": "https://www.gnu.org/licenses/agpl-3.0.html",
+        "commercialUse": "conditional",
+        "note": "Desktop app is AGPL-3.0 (copyleft: using it is fine, but modifying it or offering it as a network service obliges you to publish source). Built on Real-ESRGAN (BSD-3); bundled third-party models (e.g. Remacri, Ultrasharp) carry their own licenses."
+      },
+      "hardware": {
+        "appleSilicon": "Native macOS app (macOS 12+) via DMG, Homebrew cask or Mac App Store; README does not single out Apple Silicon.",
+        "nvidia": "Needs a Vulkan-compatible GPU; many integrated GPUs do not work. VRAM not stated.",
+        "minVramGb": null,
+        "cpuOnly": false
+      },
+      "quality": "Easiest no-code GUI for Real-ESRGAN-family models with several model choices; results equal the underlying models, not better.",
+      "setup": {
+        "via": "brew",
+        "commands": [
+          "brew install --cask upscayl"
+        ]
+      },
+      "verified": "2026-12-10"
+    },
+    {
+      "id": "swinir",
+      "name": "SwinIR",
+      "org": "Jingyun Liang et al. (ETH Zurich)",
+      "sourceUrl": "https://github.com/JingyunLiang/SwinIR",
+      "repoUrl": "https://github.com/JingyunLiang/SwinIR",
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "commercialUse": "yes",
+        "note": "Repo and released pretrained models are under Apache 2.0 per the README."
+      },
+      "hardware": {
+        "appleSilicon": "Not mentioned; plain PyTorch code, so MPS or CPU may work but is untested by the authors.",
+        "nvidia": "Light: reported test memory about 1 GB (986.8 MB) on an RTX 2080 Ti for 256x256 input; use --tile 400 if out of memory.",
+        "minVramGb": 1,
+        "cpuOnly": false
+      },
+      "quality": "Research-grade transformer restorer for real-world and classical super-resolution, denoising and JPEG artifact removal; good fidelity, but no polished app and slower than Real-ESRGAN.",
+      "setup": {
+        "via": "git",
+        "commands": [
+          "git clone https://github.com/JingyunLiang/SwinIR.git",
+          "cd SwinIR",
+          "python main_test_swinir.py --task real_sr --scale 4 --model_path model_zoo/swinir/003_realSR_BSRGAN_DFO_s64w8_SwinIR-M_x4_GAN.pth --folder_lq testsets/RealSRSet+5images --tile 400"
+        ]
+      },
+      "verified": "2026-12-10"
+    }
+  ]
+}
