@@ -6,7 +6,14 @@ import { fileURLToPath } from 'node:url';
 import { loadCatalog } from '../src/catalog/load.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const BROWSER_MODULES = ['match/matcher.js', 'match/normalize.js', 'extract/html.js'];
+const BROWSER_MODULES = [
+  'match/matcher.js',
+  'match/normalize.js',
+  'extract/html.js',
+  'studio/fit.js',
+  'studio/share.js',
+  'studio/script.js',
+];
 
 for (const rel of BROWSER_MODULES) {
   const target = join(root, 'web', 'lib', rel);

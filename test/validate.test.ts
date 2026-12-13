@@ -23,6 +23,8 @@ describe('validateCapability', () => {
     ],
     ['bad vram', { ...clone(capability()), models: [{ ...clone(model()), hardware: { ...model().hardware, minVramGb: 'lots' } }] }, 'minVramGb'],
     ['bad cpuOnly', { ...clone(capability()), models: [{ ...clone(model()), hardware: { ...model().hardware, cpuOnly: 'no' } }] }, 'cpuOnly'],
+    ['bad macSupport', { ...clone(capability()), models: [{ ...clone(model()), hardware: { ...model().hardware, macSupport: 'kinda' } }] }, 'macSupport'],
+    ['bad macMinMemoryGb', { ...clone(capability()), models: [{ ...clone(model()), hardware: { ...model().hardware, macMinMemoryGb: 0 } }] }, 'macMinMemoryGb'],
     ['empty commands', { ...clone(capability()), models: [{ ...clone(model()), setup: { via: 'pip', commands: [] } }] }, 'setup.commands'],
     ['bad date', { ...clone(capability()), models: [model({ verified: 'yesterday' })] }, 'verified: expected YYYY-MM-DD'],
     ['signals not object', { ...clone(capability()), signals: 'x' }, 'signals: expected an object'],
@@ -37,7 +39,7 @@ describe('validateCapability', () => {
   });
 
   test('accepts null minVramGb', () => {
-    const cap = capability({ models: [model({ hardware: { appleSilicon: '-', nvidia: '-', minVramGb: null, cpuOnly: true } })] });
+    const cap = capability({ models: [model({ hardware: { appleSilicon: '-', nvidia: '-', minVramGb: null, cpuOnly: true, macSupport: 'cpu', macMinMemoryGb: null } })] });
     expect(validateCapability(clone(cap)).models[0]?.hardware.minVramGb).toBeNull();
   });
 });

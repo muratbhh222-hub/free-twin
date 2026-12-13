@@ -39,7 +39,9 @@
         "appleSilicon": "Runs via ONNX Runtime with the rembg[cpu] install; the README does not mention Apple GPU acceleration.",
         "nvidia": "Optional rembg[gpu] install (onnxruntime-gpu, CUDA, cuDNN). VRAM not stated.",
         "minVramGb": null,
-        "cpuOnly": true
+        "cpuOnly": true,
+        "macSupport": "cpu",
+        "macMinMemoryGb": null
       },
       "quality": "Practical one-command CLI/library/HTTP server wrapping many models; with BiRefNet models results are close to paid removers, hair and fine edges still need alpha matting.",
       "setup": {
@@ -68,7 +70,9 @@
         "appleSilicon": "Not mentioned by the authors (sample code uses CUDA). Usable on a Mac via rembg's birefnet-* ONNX models on CPU.",
         "nvidia": "About 5.5 GB GPU memory for 1024x1024 inference per README; 3.5 GB in FP16 (efficiency table). 17 FPS at 1024x1024 on an RTX 4090.",
         "minVramGb": 4,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "cpu",
+        "macMinMemoryGb": null
       },
       "quality": "State-of-the-art open segmentation backbone (also the base of BRIA RMBG-2.0), with variants for general use, portraits, matting, high-res (2048) and a faster lite model.",
       "setup": {
@@ -97,7 +101,9 @@
         "appleSilicon": "Not stated. Sample code falls back to CPU when CUDA is absent; Transformers.js version also available.",
         "nvidia": "VRAM not stated. 0.2B parameters, input resized to 1024x1024.",
         "minVramGb": null,
-        "cpuOnly": true
+        "cpuOnly": true,
+        "macSupport": "cpu",
+        "macMinMemoryGb": null
       },
       "quality": "BRIA says it rivals leading source-available models and improves on RMBG-1.4; no numeric benchmarks on the card, only comparison images.",
       "setup": {
@@ -125,7 +131,9 @@
         "appleSilicon": "Not stated. Sample code falls back to CPU without CUDA; small enough (44M params) to run on CPU.",
         "nvidia": "VRAM not stated. 44.1M parameters (IS-Net based), input 1024x1024.",
         "minVramGb": null,
-        "cpuOnly": true
+        "cpuOnly": true,
+        "macSupport": "cpu",
+        "macMinMemoryGb": null
       },
       "quality": "Older, lighter IS-Net-based model; clearly behind RMBG-2.0 and BiRefNet on fine edges.",
       "setup": {

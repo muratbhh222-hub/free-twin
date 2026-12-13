@@ -41,7 +41,9 @@
         "appleSilicon": "Runs via Ollama, LM Studio or MLX-LM (named on the HF card). The default 8b tag is a 5.2 GB download and fits in 16 GB unified memory; 30b is 19 GB.",
         "nvidia": "Not stated; size the GPU to the download size (5.2 GB for 8b, 9.3 GB for 14b, 20 GB for 32b) plus context.",
         "minVramGb": null,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "native",
+        "macMinMemoryGb": 16
       },
       "quality": "Strong multilingual (100+ languages) all-rounder with thinking and non-thinking modes. The 8B is good for drafting, but well short of frontier paid chat models.",
       "setup": {
@@ -69,7 +71,9 @@
         "appleSilicon": "The 20b tag (14 GB download, MXFP4 MoE) runs within 16 GB of memory, so a 16 GB Mac is the bare minimum and 24 GB+ is comfortable. Ollama and LM Studio are listed as run options.",
         "nvidia": "20b in ~16 GB; 120b (65 GB) fits on a single 80 GB GPU.",
         "minVramGb": 16,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "native",
+        "macMinMemoryGb": 16
       },
       "quality": "A reasoning model with 128K context and good tool use. The 20B is one of the strongest options that fits on a 16 GB machine, but it is English-centric.",
       "setup": {
@@ -97,7 +101,9 @@
         "appleSilicon": "The Ollama build is a 15 GB download, so plan on a 24 GB+ Mac.",
         "nvidia": "Full bf16/fp16 needs ~55 GB of GPU RAM per the HF card. The quantized Ollama build is 15 GB.",
         "minVramGb": null,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "native",
+        "macMinMemoryGb": 24
       },
       "quality": "Solid writing and instruction following with 128K context, plus image input (vision). European languages are a strength.",
       "setup": {
@@ -125,7 +131,9 @@
         "appleSilicon": "Tiny: the 3b tag is a 2.0 GB download and 1b is 1.3 GB, so it runs on any Apple Silicon Mac via Ollama.",
         "nvidia": "Not stated; a few GB is enough.",
         "minVramGb": null,
-        "cpuOnly": true
+        "cpuOnly": true,
+        "macSupport": "native",
+        "macMinMemoryGb": null
       },
       "quality": "Small and fast, fine for simple rewriting and summaries in 8 official languages (incl. German). Clearly weaker at reasoning and long-form writing than the larger models here.",
       "setup": {

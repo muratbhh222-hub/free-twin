@@ -43,7 +43,9 @@
         "appleSilicon": "mflux (MLX, MIT) lists Kontext edit support for FLUX.1 with quantization; RAM needs not stated. Diffusers on MPS is the generic alternative.",
         "nvidia": "VRAM not stated on the model card (it points to Diffusers docs for VRAM saving). 12B parameters in BF16.",
         "minVramGb": null,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "native",
+        "macMinMemoryGb": null
       },
       "quality": "Good at targeted edits (\"add a hat to the cat\"), character and style consistency, and several edits in a row with little drift; close to paid editors for simple changes, weaker on precise text edits.",
       "setup": {
@@ -72,7 +74,9 @@
         "appleSilicon": "Not stated on the 2511 card (the original Qwen-Image-Edit card mentions switching to \"mps\"). mflux (MLX) lists edit capabilities for Qwen Image; RAM needs not stated.",
         "nvidia": "VRAM not stated. 20B parameters in BF16 (weights alone roughly 40 GB), so consumer GPUs need quantized or offloaded variants.",
         "minVramGb": null,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "native",
+        "macMinMemoryGb": null
       },
       "quality": "Strong open editor for semantic edits, bilingual text editing in images and multi-image fusion (e.g. two portraits into one group shot), with improved identity consistency over 2509; very heavy to run locally.",
       "setup": {
@@ -100,7 +104,9 @@
         "appleSilicon": "Not mentioned in the README or model card; install instructions target CUDA (cu124 PyTorch, optional flash-attn).",
         "nvidia": "About 17 GB VRAM natively (RTX 3090 class). Model CPU offload cuts VRAM by nearly 50%; sequential CPU offload gets under 3 GB but is much slower.",
         "minVramGb": 17,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "untested",
+        "macMinMemoryGb": null
       },
       "quality": "4B all-in-one model for instruction editing and in-context generation (combining people, objects, scenes); lighter than Qwen or FLUX editors, but output quality is a step below them.",
       "setup": {

@@ -39,7 +39,9 @@
         "appleSilicon": "Runs natively via the MLX port ltx-2-mlx (Apple Silicon, Python 3.11+, ffmpeg). The int4 pack dgrauet/ltx-2.3-mlx-q4 with --low-ram fits a 16 GB Mac; measured on an M5 16 GB: ~4.5 min for a 4 s 576x1024 clip, ~7 GB peak RAM. 32 GB+ recommended for int8.",
         "nvidia": "Upstream repo targets Linux + CUDA (tested CUDA > 12.7). 22B-parameter model; no minimum VRAM stated. fp8 quantization and CPU/disk offload options reduce memory.",
         "minVramGb": null,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "native",
+        "macMinMemoryGb": 16
       },
       "quality": "Fast distilled pipeline and it can generate synchronized audio in the same pass. Short clips are usable for social content, but detail and motion consistency at int4 on a Mac stay below top paid tools.",
       "setup": {
@@ -68,7 +70,9 @@
         "appleSilicon": "Not supported by the official repo (CUDA-oriented PyTorch code); no Apple Silicon path documented.",
         "nvidia": "TI2V-5B: at least 24 GB VRAM (e.g. RTX 4090) with offload flags; 5 s 720p clip in under 9 min on one consumer GPU per the card. The bigger A14B T2V/I2V models need about 80 GB on a single GPU.",
         "minVramGb": 24,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "no",
+        "macMinMemoryGb": null
       },
       "quality": "720p at 24 fps from one unified model; the 5B variant trades some quality for fitting on a single 24 GB card. The A14B MoE models are Wan's stronger option but need datacenter GPUs.",
       "setup": {
@@ -98,7 +102,9 @@
         "appleSilicon": "Not supported: the repo requires Linux and an NVIDIA GPU with CUDA.",
         "nvidia": "Minimum 14 GB VRAM with model offloading enabled (model card); 8.3B parameters, 480p/720p output, 1080p via super-resolution models. Also needs separate text/vision encoders (Qwen2.5-VL-7B, byT5, and a SigLIP encoder from the gated FLUX.1-Redux-dev repo).",
         "minVramGb": 14,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "no",
+        "macMinMemoryGb": null
       },
       "quality": "Relatively small (8.3B) model that targets consumer GPUs while offering 480p/720p T2V and I2V. Setup is heavier than most because several separate encoders must be downloaded.",
       "setup": {
@@ -128,7 +134,9 @@
         "appleSilicon": "No Apple Silicon/MPS support documented; memory figures were measured on NVIDIA A100/H100 only.",
         "nvidia": "Diffusers BF16 from about 10 GB (INT8 via torchao from ~7 GB) with sequential CPU offload and VAE tiling enabled; disabling offload roughly triples VRAM but is 3-4x faster.",
         "minVramGb": 10,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "untested",
+        "macMinMemoryGb": null
       },
       "quality": "Older model (released November 2024): 1360x768 at 16 fps, 5 or 10 s clips, English prompts only. Low VRAM needs, but visibly behind newer open models like Wan 2.2 and LTX-2.",
       "setup": {

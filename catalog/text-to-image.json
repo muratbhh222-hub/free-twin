@@ -41,7 +41,9 @@
         "appleSilicon": "Diffusers example says to switch the device to \"mps\" on Apple. Native MLX route via mflux (MIT), which supports FLUX.1 with 8-bit/4-bit quantization; mflux states no RAM figures.",
         "nvidia": "VRAM not stated on the model card. 12B parameters in BF16 (weights alone roughly 24 GB); the card suggests CPU offload to save VRAM.",
         "minVramGb": null,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "native",
+        "macMinMemoryGb": null
       },
       "quality": "Timestep-distilled 12B model that produces usable images in 1-4 steps; fast, but less detailed and less prompt-faithful than FLUX.1 [dev] or paid tools like Midjourney.",
       "setup": {
@@ -69,7 +71,9 @@
         "appleSilicon": "Runs via mflux (MLX, MIT) with quantization, or Diffusers on \"mps\"; no RAM figures stated by either source.",
         "nvidia": "VRAM not stated on the model card. 12B parameters in BF16; the card suggests CPU offload if VRAM is short.",
         "minVramGb": null,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "native",
+        "macMinMemoryGb": null
       },
       "quality": "Guidance-distilled 12B model with noticeably better detail and prompt following than [schnell]; close to mid-tier paid generators, but slower (more steps).",
       "setup": {
@@ -97,7 +101,9 @@
         "appleSilicon": "Not stated on the model card. Generic route is Diffusers on PyTorch MPS; an 8B model plus T5-XXL text encoder needs a lot of unified memory. The NF4 quantization example uses bitsandbytes, which targets CUDA.",
         "nvidia": "VRAM not stated. 8B parameters in BF16; the card shows 4-bit NF4 quantization of the transformer plus CPU offload to fit smaller GPUs.",
         "minVramGb": null,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "untested",
+        "macMinMemoryGb": null
       },
       "quality": "8B MMDiT model with good typography and prompt adherence for its size; generally behind FLUX.1 [dev] and Qwen-Image on anatomy and fine detail.",
       "setup": {
@@ -125,7 +131,9 @@
         "appleSilicon": "Diffusers example says to switch to \"mps\" on Apple. mflux (MLX) supports Qwen Image and calls it a large, slower model; no RAM figures stated.",
         "nvidia": "VRAM not stated on the model card. 20B parameters in BF16 (weights alone roughly 40 GB), so consumer GPUs need quantized or offloaded variants.",
         "minVramGb": null,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "native",
+        "macMinMemoryGb": null
       },
       "quality": "Strongest open model here for rendering text inside images (English and especially Chinese) with solid general quality; heavy and slow on consumer hardware.",
       "setup": {

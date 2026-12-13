@@ -8,7 +8,7 @@ export function model(overrides: Partial<Model> = {}): Model {
     sourceUrl: 'https://huggingface.co/demo/model',
     repoUrl: 'https://github.com/demo/model',
     license: { name: 'Apache-2.0', url: 'https://www.apache.org/licenses/LICENSE-2.0', commercialUse: 'yes', note: '' },
-    hardware: { appleSilicon: 'Runs on M-series', nvidia: '8 GB VRAM', minVramGb: 8, cpuOnly: false },
+    hardware: { appleSilicon: 'Runs on M-series', nvidia: '8 GB VRAM', minVramGb: 8, cpuOnly: false, macSupport: 'native', macMinMemoryGb: null },
     quality: 'Decent.',
     setup: { via: 'pip', commands: ['pip install demo'] },
     verified: '2026-12-10',

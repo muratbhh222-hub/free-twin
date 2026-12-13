@@ -40,7 +40,9 @@
         "appleSilicon": "Not mentioned in the README.",
         "nvidia": "Not stated in the README. Requires Python 3.9 and PyTorch 2.1.0.",
         "minVramGb": null,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "untested",
+        "macMinMemoryGb": null
       },
       "quality": "Instrumental clips with decent text and melody control. No vocals, and noticeably below paid song generators.",
       "setup": {
@@ -70,7 +72,9 @@
         "appleSilicon": "Not stated; the example code picks CUDA, else falls back to CPU.",
         "nvidia": "Not stated; 1B parameters, the diffusers example loads it in float16 on CUDA.",
         "minVramGb": null,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "cpu",
+        "macMinMemoryGb": null
       },
       "quality": "Up to 47 seconds of 44.1 kHz stereo. Better at sound effects and field recordings than music, and it cannot generate realistic vocals.",
       "setup": {
@@ -97,7 +101,9 @@
         "appleSilicon": "Runs on Mac (M2 Max: 2.27x real-time at 27 steps, i.e. ~26 s per minute of audio). Use --bf16 false on macOS.",
         "nvidia": "Max VRAM down to 8 GB with --cpu_offload true --overlapped_decode true. RTX 4090: 1 minute of audio in ~1.7 s.",
         "minVramGb": 8,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "native",
+        "macMinMemoryGb": null
       },
       "quality": "Full songs with sung lyrics ([verse]/[chorus] tags) in 19 languages, and fast. Vocals and mixes still trail paid tools like Suno.",
       "setup": {
@@ -127,7 +133,9 @@
         "appleSilicon": "Experimental MPS path (macOS 14+, PyTorch pinned on macOS). The docs say native Mac generation is still pending acceptance.",
         "nvidia": "Quick start needs an NVIDIA GPU with BF16 and 24 GB VRAM. An experimental --low-vram path completed songs on an 8 GB RTX 5060 laptop.",
         "minVramGb": 24,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "untested",
+        "macMinMemoryGb": null
       },
       "quality": "Lyrics plus a style prompt in, a full song with vocals and accompaniment out. Heavy and slow, and output quality varies.",
       "setup": {

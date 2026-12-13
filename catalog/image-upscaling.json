@@ -42,7 +42,9 @@
         "appleSilicon": "Portable macOS ncnn-vulkan executable in the releases, no CUDA or PyTorch needed; the README does not separately mention Apple Silicon.",
         "nvidia": "ncnn-vulkan build runs on Intel/AMD/Nvidia GPUs via Vulkan; Python version uses PyTorch (fp16 by default). VRAM not stated.",
         "minVramGb": null,
-        "cpuOnly": true
+        "cpuOnly": true,
+        "macSupport": "native",
+        "macMinMemoryGb": null
       },
       "quality": "The de-facto open standard for 4x photo and anime upscaling; solid on real-world degradation but can look over-smoothed or painterly compared with paid tools like Topaz.",
       "setup": {
@@ -72,7 +74,9 @@
         "appleSilicon": "Native macOS app (macOS 12+) via DMG, Homebrew cask or Mac App Store; README does not single out Apple Silicon.",
         "nvidia": "Needs a Vulkan-compatible GPU; many integrated GPUs do not work. VRAM not stated.",
         "minVramGb": null,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "native",
+        "macMinMemoryGb": null
       },
       "quality": "Easiest no-code GUI for Real-ESRGAN-family models with several model choices; results equal the underlying models, not better.",
       "setup": {
@@ -99,7 +103,9 @@
         "appleSilicon": "Not mentioned; plain PyTorch code, so MPS or CPU may work but is untested by the authors.",
         "nvidia": "Light: reported test memory about 1 GB (986.8 MB) on an RTX 2080 Ti for 256x256 input; use --tile 400 if out of memory.",
         "minVramGb": 1,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "untested",
+        "macMinMemoryGb": null
       },
       "quality": "Research-grade transformer restorer for real-world and classical super-resolution, denoising and JPEG artifact removal; good fidelity, but no polished app and slower than Real-ESRGAN.",
       "setup": {

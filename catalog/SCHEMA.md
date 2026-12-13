@@ -28,7 +28,9 @@ One file per capability: `catalog/<capability-id>.json`.
         "appleSilicon": "Runs via MLX port, 16 GB unified memory with --low-ram.",
         "nvidia": "~12 GB VRAM for 768x512",
         "minVramGb": 12,                             // number or null if unknown
-        "cpuOnly": false                             // true if usable without a GPU
+        "cpuOnly": false,                            // true if usable without a GPU
+        "macSupport": "native",                      // native | cpu | untested | no, derived from appleSilicon
+        "macMinMemoryGb": 16                         // minimum Mac memory the sources name, or null
       },
       "quality": "One or two honest sentences vs. paid tools.",
       "setup": {

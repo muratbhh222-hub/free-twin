@@ -1,9 +1,10 @@
-import type { Capability, CommercialUse, Hardware, License, Model, Setup, Signals } from './types.ts';
+import type { Capability, CommercialUse, Hardware, MacSupport, License, Model, Setup, Signals } from './types.ts';
 
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MODEL_ID = /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const COMMERCIAL: readonly CommercialUse[] = ['yes', 'no', 'conditional'];
+const MAC_SUPPORT: readonly MacSupport[] = ['native', 'cpu', 'untested', 'no'];
 
 export class CatalogError extends Error {
   override name = 'CatalogError';
@@ -61,11 +62,19 @@ function hardware(v: unknown, where: string, path: string): Hardware {
     fail(where, `${path}.minVramGb`, 'expected a non-negative number or null');
   }
   if (typeof o.cpuOnly !== 'boolean') fail(where, `${path}.cpuOnly`, 'expected a boolean');
+  const macSupport = o.macSupport as MacSupport;
+  if (!MAC_SUPPORT.includes(macSupport)) fail(where, `${path}.macSupport`, `expected one of ${MAC_SUPPORT.join(', ')}`);
+  const macMem = o.macMinMemoryGb;
+  if (macMem !== null && (typeof macMem !== 'number' || !Number.isFinite(macMem) || macMem <= 0)) {
+    fail(where, `${path}.macMinMemoryGb`, 'expected a positive number or null');
+  }
   return {
     appleSilicon: str(o.appleSilicon, where, `${path}.appleSilicon`),
     nvidia: str(o.nvidia, where, `${path}.nvidia`),
     minVramGb: vram as number | null,
     cpuOnly: o.cpuOnly,
+    macSupport,
+    macMinMemoryGb: macMem as number | null,
   };
 }
 

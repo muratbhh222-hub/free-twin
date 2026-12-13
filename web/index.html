@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free Twin</title>
-  <meta name="description" content="Paste what a paid AI tool does, get the open-source models that do the same job on your own hardware.">
+  <meta name="description" content="Paste what a paid AI tool does, get the open-source models that do the same job on your own hardware. Build your own free AI studio and get one setup script.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,26 @@
   <header class="masthead">
     <p class="kicker">Open-source capability map</p>
     <h1>Free <em>Twin</em></h1>
-    <p class="lede">Paste what a paid AI tool says it does. Free Twin names the capabilities and points you to open models you can run yourself, with license, hardware and a setup command.</p>
+    <p class="lede">Paste what a paid AI tool says it does. Free Twin names the capabilities, points you to open models you can run yourself, and packs your picks into one setup script.</p>
+    <div class="machine">
+      <label for="machine">My machine</label>
+      <select id="machine">
+        <optgroup label="Apple Silicon Mac">
+          <option value="mac:8">Mac, 8 GB memory</option>
+          <option value="mac:16">Mac, 16 GB memory</option>
+          <option value="mac:24">Mac, 24 GB memory</option>
+          <option value="mac:36">Mac, 32 GB or more</option>
+        </optgroup>
+        <optgroup label="PC with NVIDIA GPU">
+          <option value="nvidia:8">NVIDIA, 8 GB VRAM</option>
+          <option value="nvidia:12">NVIDIA, 12 GB VRAM</option>
+          <option value="nvidia:16">NVIDIA, 16 GB VRAM</option>
+          <option value="nvidia:24">NVIDIA, 24 GB VRAM or more</option>
+        </optgroup>
+        <option value="cpu">No GPU (CPU only)</option>
+      </select>
+      <p class="fit-legend"><span class="fit fit-good">runs</span> <span class="fit fit-maybe">maybe</span> <span class="fit fit-no">won't run</span></p>
+    </div>
   </header>
 
   <main>
@@ -25,7 +44,7 @@
       <p class="hint">Paste the text (or HTML) of its public product page, or just describe it. Browsers cannot read other websites directly, so for a URL use the CLI: <code>free-twin https://…</code></p>
       <form id="find-form">
         <label for="page-text" class="sr-only">Product page text</label>
-        <textarea id="page-text" rows="7" placeholder="e.g. &quot;Realistic text to speech. Clone your voice in a minute. Automatic subtitles for every video.&quot;"></textarea>
+        <textarea id="page-text" rows="6" placeholder="e.g. &quot;Realistic text to speech. Clone your voice in a minute. Automatic subtitles for every video.&quot;"></textarea>
         <div class="controls">
           <label class="check"><input type="checkbox" id="commercial-only"> Commercial use only</label>
           <button type="submit">Find twins</button>
@@ -39,11 +58,19 @@
       <div id="chips" class="chips" role="group" aria-label="Capabilities"></div>
       <div id="browse"></div>
     </section>
+
+    <section class="panel studio" id="studio" aria-labelledby="studio-heading">
+      <h2 id="studio-heading"><span class="step">03</span> Your free studio</h2>
+      <p class="hint">Add models with <strong>+ Studio</strong>. You get one script for all of them and a link that rebuilds this exact studio.</p>
+      <div id="studio-body"></div>
+    </section>
   </main>
+
+  <button type="button" id="studio-pill" class="pill" hidden></button>
 
   <footer class="boundary">
     <p><strong>The line we hold.</strong> Free Twin describes functions. It never copies a paid tool's UI, branding, prompts, assets or code, never scrapes behind logins, never bypasses paywalls or rate limits, and never calls the paid service's API.</p>
-    <p class="small">Licenses change. Every model links to the page it was checked against; read it before you ship anything.</p>
+    <p class="small">Licenses change. Every model links to the page it was checked against; read it before you ship anything. "Runs" is based on what the sources document, not on a benchmark of your machine.</p>
   </footer>
 </body>
 </html>

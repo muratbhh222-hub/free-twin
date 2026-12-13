@@ -39,7 +39,9 @@
         "appleSilicon": "Not stated.",
         "nvidia": "Not stated. The model is small, but the README targets old Python 3.6 environments.",
         "minVramGb": null,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "untested",
+        "macMinMemoryGb": null
       },
       "quality": "Accurate mouth sync but a blurry, low-resolution mouth region. It looks dated next to paid tools and newer diffusion models.",
       "setup": {
@@ -68,7 +70,9 @@
         "appleSilicon": "Not stated; the face detector is hard-coded to CUDAExecutionProvider and setup uses onnxruntime-gpu, so expect CUDA only.",
         "nvidia": "Minimum 18 GB VRAM for v1.6 inference (8 GB for v1.5).",
         "minVramGb": 18,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "no",
+        "macMinMemoryGb": null
       },
       "quality": "Diffusion-based, sharper mouths than Wav2Lip at 512x512 with good temporal consistency. Among the best open options, but slower.",
       "setup": {
@@ -97,7 +101,9 @@
         "appleSilicon": "Not mentioned; all documented setups are Linux or Windows with CUDA.",
         "nvidia": "Real-time 30fps+ on a V100. Also runs on a 4 GB RTX 3050 Ti laptop in fp16 (8-second clip in about 5 minutes).",
         "minVramGb": 4,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "untested",
+        "macMinMemoryGb": null
       },
       "quality": "Real-time capable, with acceptable mouth detail for avatars and dubbing drafts. Not at the level of paid lip-sync tools on close-ups.",
       "setup": {

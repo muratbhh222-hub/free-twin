@@ -41,7 +41,9 @@
         "appleSilicon": "Not stated on the model card or README. The examples use CUDA (gpu=True / .cuda()); the library requires Python 3.9-3.11.",
         "nvidia": "Not stated; examples assume a CUDA GPU.",
         "minVramGb": null,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "untested",
+        "macMinMemoryGb": null
       },
       "quality": "Clones a voice across 17 languages from a 6-second clip at 24 kHz. Good for its age, but expect less natural prosody than current paid services.",
       "setup": {
@@ -70,7 +72,9 @@
         "appleSilicon": "README only says to install stable PyTorch on Mac (pip install torch torchaudio). No MPS guidance or benchmarks.",
         "nvidia": "No VRAM figure stated. CUDA, ROCm (Linux) and Intel XPU wheels are documented. Auto-transcribing the reference clip uses extra GPU memory.",
         "minVramGb": null,
-        "cpuOnly": false
+        "cpuOnly": false,
+        "macSupport": "untested",
+        "macMinMemoryGb": null
       },
       "quality": "Zero-shot cloning from a reference clip plus its transcript. Strong open-source similarity, but output quality varies with the reference audio.",
       "setup": {
@@ -99,7 +103,9 @@
         "appleSilicon": "Device 'mps' is accepted in the examples and the repo ships an example_for_mac.py; no Mac benchmarks given.",
         "nvidia": "No VRAM figure stated. Turbo (350M) is described as needing less VRAM than the 500M models.",
         "minVramGb": null,
-        "cpuOnly": true
+        "cpuOnly": true,
+        "macSupport": "native",
+        "macMinMemoryGb": null
       },
       "quality": "Clones a voice from a ~10-second clip. Multilingual V3 covers 23 languages, and Turbo adds tags like [laugh]. CPU-only use means the 110M Nano variant (English only, reported 3x realtime on 8 cores).",
       "setup": {
@@ -128,7 +134,9 @@
         "appleSilicon": "Runs on M1-M4 GPU with PYTORCH_ENABLE_MPS_FALLBACK=1 (per the GitHub README). The README only documents espeak-ng install for Linux and Windows.",
         "nvidia": "Not stated; 82M parameters is very small.",
         "minVramGb": null,
-        "cpuOnly": true
+        "cpuOnly": true,
+        "macSupport": "native",
+        "macMinMemoryGb": null
       },
       "quality": "Very light and fast, with natural-sounding preset voices in 9 language variants. It cannot reproduce your own voice.",
       "setup": {

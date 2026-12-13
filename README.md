@@ -71,6 +71,21 @@ python3 -m http.server -d web   # open http://localhost:8000
 `.github/workflows/pages.yml` runs the tests and deploys `web/` to GitHub Pages
 (Settings → Pages → Source: GitHub Actions).
 
+### Build your free studio
+
+Pick your machine once (Mac with 8 to 32+ GB, NVIDIA with 8 to 24+ GB VRAM, or CPU only).
+Every model card then shows **runs / maybe / won't run** for that machine, with the reason.
+Press **+ Studio** on the models you want and the studio section gives you:
+
+- a count of what runs on your machine and how many picks are non-commercial,
+- one `setup.sh` with every install command, the license line and the source link per model,
+- a share link: the studio lives in the URL hash (`#studio=text-to-video:ltx-2,...`), so the
+  link rebuilds the exact same studio for someone else. Unknown or tampered ids are dropped.
+
+"Runs" comes from what the sources document (`macSupport`, `macMinMemoryGb`, `minVramGb`,
+`cpuOnly` in the catalog), not from a benchmark of your machine. When the sources are silent
+the answer is "maybe".
+
 ## How it works
 
 1. **Fetch** (`src/fetch/`): only public `http(s)` URLs; localhost, private IP ranges and URLs with
