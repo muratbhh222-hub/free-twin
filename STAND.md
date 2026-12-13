@@ -1,4 +1,13 @@
-# Free Twin: Stand 11.12.2026
+# Free Twin: Stand 13.12.2026
+
+**Neu 13.12.: "Build your free studio"** auf der Web-Seite. Rechner wählen (Mac 8 bis 32+ GB, NVIDIA 8 bis 24+ GB, nur CPU), jede Karte zeigt "runs / maybe / won't run" mit Grund, "+ Studio" sammelt Modelle, das Studio zählt was läuft und was nicht kommerziell ist, gibt ein fertiges setup.sh und einen Teilen-Link (#studio=...). 129 Tests grün, 98 % Coverage, im Browser geprüft (Desktop, 375 px, 320 px, hell/dunkel, manipulierte Links). Commit 8f255a9. Noch NICHT auf GitHub: Repo anlegen + pushen macht Murat (Befehle unten).
+
+```bash
+cd ~/free-twin && gh repo create free-twin --public --source . --push
+```
+
+Danach auf GitHub: Settings → Pages → Source: GitHub Actions. Dann ist die Seite live unter https://muratbhh222-hub.github.io/free-twin/
+
 
 ## Was es ist
 
